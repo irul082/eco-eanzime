@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Eco-Enzyme</title>
+
+    <!-- STYLE -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="logo eco.png" class="logo" alt="Eco Enzyme Logo">
+        </div>
+
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="team.html" class="active">The Group</a>
+            <a href="proces.html" class="active">Process</a>
+            <a href="edukasi.html" class="active">Education</a>
+            <a href="contact.html" class="active">Contact</a>
+        </div>
+
+        <div class="login-btn">
+            <a href="login.php">Log In</a>
+        </div>
+    </nav>
+
+    <!-- SPACING karena navbar fixed -->
+    <div style="height:150px;"></div>
+
+    <!-- CONTACT CONTENT -->
+    <section class="contact-container">
+        <h1 class="contact-title">Contact</h1>
+
+        <p class="contact-subtext">
+            For all support, please leave us a message and don't forget to put your name and email.
+        </p>
+
+        <form class="contact-form">
+            <div class="row">
+                <div class="input-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="">
+                </div>
+
+                <div class="input-group">
+                    <label>Email *</label>
+                    <input type="email" placeholder="">
+                </div>
+            </div>
+
+            <div class="input-group full">
+                <label>Subject</label>
+                <input type="text">
+            </div>
+
+            <div class="input-group full">
+                <label>Leave us a message...</label>
+                <textarea rows="5"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+
+            <p id="submitMessage" class="message hidden">
+                Thanks for submitting!
+            </p>
+        </form>
+    </section>
+
+     <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+               <div class="footer-text">
+                    <h4>Help</h4>
+                    <a href="#">FAQ</a><br>
+                    <a href="#">Shipping & Returns</a><br>
+                    <a href="#">Payments</a>
+                </div>
+
+                <div class="footer-text">
+                    <h4>Eco Enzyme</h4>
+                    <p>Tel: 123-456-7890</p>
+                    <p>Email: eco.enzyme2362@gmail.com</p>
+                </div>
+
+                <div class="footer-logo">
+                    <img src="logo eco.png" alt="Eco Enzyme Logo">
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2025 Eco-Enzyme
+        </div>
+    </footer>
+</body>
+
+<script>
+const form = document.querySelector(".contact-form");
+const msg  = document.getElementById("submitMessage");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault(); // stop reload halaman
+
+    // tampilkan pesan terkirim
+    msg.classList.remove("hidden");
+    msg.classList.add("show");
+
+    // kosongkan semua input & textarea
+    form.reset();
+
+   // (opsional) hilangkan pesan setelah 4 detik
+    setTimeout(() => {
+        msg.classList.remove("show");
+        msg.classList.add("hidden");
+    }, 4000);
+});
+</script>
